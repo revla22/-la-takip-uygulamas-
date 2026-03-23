@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "Medicine": {
+      "title": "Medicine",
+      "description": "A medicine reminder for a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "time": { "type": "string" },
+        "dosage": { "type": "string" },
+        "instruction": { "type": "string" },
+        "instructionColor": { "type": "string" },
+        "icon": { "type": "string", "enum": ["pill", "drop", "syringe"] },
+        "isActive": { "type": "boolean" },
+        "days": { "type": "array", "items": { "type": "integer" } },
+        "notes": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "snoozedUntil": { "type": "string", "format": "date-time" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "time", "dosage", "userId", "days"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] }
+      },
+      "required": ["uid", "email"]
+    },
+    "MedicineLog": {
+      "title": "MedicineLog",
+      "description": "A log entry for when a medicine was taken.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "medicineId": { "type": "string" },
+        "userId": { "type": "string" },
+        "takenAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["taken", "skipped"] }
+      },
+      "required": ["medicineId", "userId", "takenAt", "status"]
+    }
+  },
+  "firestore": {
+    "/medicines/{medicineId}": {
+      "schema": "Medicine",
+      "description": "Collection of medicine reminders."
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents."
+    },
+    "/medicine_logs/{logId}": {
+      "schema": "MedicineLog",
+      "description": "History of medicine intake."
+    }
+  }
+}
